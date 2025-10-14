@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Font Size Scaling & Logo Positioning</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; }
+        .result { margin: 10px 0; padding: 10px; background: #f5f5f5; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Test Logic Implementation</h1>
+    
+    <div class="test-section">
+        <h2>📏 Font Size Scaling Test</h2>
+        <div id="fontTests"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>🎯 Logo Positioning Test</h2>
+        <div id="logoTests"></div>
+    </div>
+
+    <script>
+        // Font Size Scaling Logic
+        function calculateFontSize(text, baseFontSize = 30) {
+            let adjustedFontSize = baseFontSize;
+            
+            if (text && text.length > 15) {
+                const textLength = text.length;
+                if (textLength <= 20) {
+                    adjustedFontSize = Math.max(baseFontSize * 0.8, 20); // ลด 20%
+                } else if (textLength <= 25) {
+                    adjustedFontSize = Math.max(baseFontSize * 0.6, 16); // ลด 40%
+                } else {
+                    adjustedFontSize = Math.max(baseFontSize * 0.5, 14); // ลด 50%
+                }
+            }
+            
+            return adjustedFontSize;
+        }
+
+        // Logo Positioning Logic
+        function getLogoPositions(controlprint) {
+            const control = parseInt(controlprint, 10);
+            
+            if (control === 1) {
+                return {
+                    mfgLeft: null,
+                    qrLeft: null,
+                    sirimLeft: 350,
+                    sirimDetailLeft: 35
+                };
+            }
+            
+            if (control === 2) {
+                return {
+                    mfgLeft: 140,
+                    qrLeft: 270,
+                    sirimLeft: null,
+                    sirimDetailLeft: null
+                };
+            }
+            
+            return {
+                mfgLeft: 35,
+                qrLeft: 180,
+                sirimLeft: 320,
+                sirimDetailLeft: -13
+            };
+        }
+
+        // Test Font Scaling
+        const testTexts = [
+            "HDPE",                                    // 4 chars
+            "P921BK/750",                             // 10 chars  
+            "POLYETHYLENE",                           // 12 chars
+            "HIGH DENSITY POLYMER",                   // 20 chars
+            "HIGHT DENSITY POLYETHYLENE",            // 26 chars
+            "VERY LONG CHEMICAL NAME EXAMPLE"        // 31 chars
+        ];
+
+        const fontTestDiv = document.getElementById('fontTests');
+        testTexts.forEach(text => {
+            const fontSize = calculateFontSize(text, 30);
+            fontTestDiv.innerHTML += `
+                <div class="result">
+                    <strong>"${text}"</strong> (${text.length} chars)<br>
+                    Base: 30px → Adjusted: <span style="color: blue;">${fontSize}px</span><br>
+                    <div style="font-size: ${fontSize}px; margin-top: 5px;">${text}</div>
+                </div>
+            `;
+        });
+
+        // Test Logo Positioning
+        const logoTestDiv = document.getElementById('logoTests');
+        [1, 2, 3].forEach(controlprint => {
+            const positions = getLogoPositions(controlprint);
+            logoTestDiv.innerHTML += `
+                <div class="result">
+                    <strong>Controlprint: ${controlprint}</strong><br>
+                    MFG Left: ${positions.mfgLeft || 'Hidden'}<br>
+                    QR Left: ${positions.qrLeft || 'Hidden'}<br>
+                    Sirim Left: ${positions.sirimLeft || 'Hidden'}<br>
+                    Sirim Detail Left: ${positions.sirimDetailLeft || 'Hidden'}
+                </div>
+            `;
+        });
+    </script>
+</body>
+</html>

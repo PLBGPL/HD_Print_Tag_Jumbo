@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade Analysis Dashboard</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 20px; 
+            background: #f5f5f5;
+        }
+        .container { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            background: white; 
+            padding: 20px; 
+            border-radius: 8px; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .category { 
+            margin: 20px 0; 
+            padding: 15px; 
+            border-left: 4px solid #007bff; 
+            background: #f8f9fa;
+            border-radius: 4px;
+        }
+        .grade-item { 
+            display: inline-block; 
+            margin: 5px; 
+            padding: 8px 12px; 
+            background: #e9ecef; 
+            border-radius: 20px; 
+            font-size: 14px;
+        }
+        .font-size-badge { 
+            background: #007bff; 
+            color: white; 
+            padding: 2px 8px; 
+            border-radius: 12px; 
+            font-size: 12px; 
+            margin-left: 8px;
+        }
+        .manual-override { 
+            background: #28a745 !important; 
+        }
+        .controls { 
+            background: #fff3cd; 
+            padding: 20px; 
+            margin: 20px 0; 
+            border-radius: 8px; 
+            border: 1px solid #ffeaa7;
+        }
+        .btn { 
+            background: #007bff; 
+            color: white; 
+            border: none; 
+            padding: 10px 20px; 
+            border-radius: 4px; 
+            cursor: pointer; 
+            margin: 5px;
+        }
+        .btn:hover { 
+            background: #0056b3; 
+        }
+        .input-group { 
+            display: inline-block; 
+            margin: 10px;
+        }
+        .input-group label { 
+            display: block; 
+            margin-bottom: 5px; 
+            font-weight: bold;
+        }
+        .input-group select, .input-group input { 
+            padding: 8px; 
+            border: 1px solid #ddd; 
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Grade Analysis & Font Size Management</h1>
+        <p>ระบบวิเคราะห์และจัดกลุ่ม Grade strings เพื่อการจัดการขนาด font แบบ manual</p>
+
+        <div class="controls">
+            <h3>🔧 Manual Font Size Controls</h3>
+            <div class="input-group">
+                <label>Category:</label>
+                <select id="categorySelect">
+                    <option value="short">Short Grades (≤12 chars)</option>
+                    <option value="medium">Medium Grades (13-15 chars)</option>
+                    <option value="long">Long Grades (≥16 chars)</option>
+                    <option value="sub">SUB Grades</option>
+                    <option value="offGrade">OFF Grade</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Font Size (px):</label>
+                <input type="number" id="fontSizeInput" min="20" max="80" value="50">
+            </div>
+            <button class="btn" onclick="setManualFontSize()">Set Manual Font Size</button>
+            <button class="btn" onclick="resetToDefault()">Reset to Default</button>
+            <button class="btn" onclick="displayAnalysis()">Refresh Analysis</button>
+        </div>
+
+        <div id="analysisResults">
+            <!-- Results will be populated here -->
+        </div>
+
+        <div style="margin-top: 30px; padding: 20px; background: #e3f2fd; border-radius: 8px;">
+            <h3>📋 วิธีการใช้งาน:</h3>
+            <ol>
+                <li><strong>ดูการจัดกลุ่ม:</strong> Grade strings จะถูกจัดกลุ่มตามความยาวและลักษณะพิเศษ</li>
+                <li><strong>Manual Override:</strong> เลือก Category และกำหนดขนาด font ใหม่</li>
+                <li><strong>ตรวจสอบผล:</strong> ขนาด font ที่ปรับแล้วจะแสดงเป็นสีเขียว</li>
+                <li><strong>ทดสอบ:</strong> ไปที่ hd_report.html เพื่อดูผลลัพธ์จริง</li>
+            </ol>
+        </div>
+    </div>
+
+    <script type="module">
+        import { hdpe_pellet_data } from './js/hdpe_pellet.js';
+        
+        // Grade Categories with Manual Override capability
+        let gradeCategories = {
+            short: {
+                name: 'Short Grades (≤12 chars)',
+                defaultFontSize: 60,
+                manualFontSize: null,
+                grades: []
+            },
+            medium: {
+                name: 'Medium Grades (13-15 chars)',
+                defaultFontSize: 50,
+                manualFontSize: null,
+                grades: []
+            },
+            long: {
+                name: 'Long Grades (≥16 chars)',
+                defaultFontSize: 42,
+                manualFontSize: null,
+                grades: []
+            },
+            sub: {
+                name: 'SUB Grades',
+                defaultFontSize: 45,
+                manualFontSize: null,
+                grades: []
+            },
+            offGrade: {
+                name: 'OFF Grade',
+                defaultFontSize: 38,
+                manualFontSize: null,
+                grades: []
+            }
+        };
+
+        function categorizeGrades() {
+            // Reset categories
+            Object.values(gradeCategories).forEach(cat => cat.grades = []);
+            
+            hdpe_pellet_data.pellets.forEach(pellet => {
+                const grade = pellet.Grade;
+                const analysis = {
+                    grade: grade,
+                    length: grade.length,
+                    item: pellet.Item
+                };
+
+                // จัดกลุ่มตามลักษณะ
+                if (grade.includes('OFF GRADE')) {
+                    gradeCategories.offGrade.grades.push(analysis);
+                } else if (grade.includes('SUB')) {
+                    gradeCategories.sub.grades.push(analysis);
+                } else if (grade.length <= 12) {
+                    gradeCategories.short.grades.push(analysis);
+                } else if (grade.length <= 15) {
+                    gradeCategories.medium.grades.push(analysis);
+                } else {
+                    gradeCategories.long.grades.push(analysis);
+                }
+            });
+        }
+
+        function displayAnalysis() {
+            categorizeGrades();
+            
+            const resultsDiv = document.getElementById('analysisResults');
+            let html = '<h2>📊 Grade Categories Analysis</h2>';
+            
+            Object.entries(gradeCategories).forEach(([key, category]) => {
+                if (category.grades.length > 0) {
+                    const currentFontSize = category.manualFontSize || category.defaultFontSize;
+                    const isOverride = category.manualFontSize !== null;
+                    
+                    html += `
+                        <div class="category">
+                            <h3>${category.name} 
+                                <span class="font-size-badge ${isOverride ? 'manual-override' : ''}">${currentFontSize}px</span>
+                                ${isOverride ? '<small style="color: #28a745;"> (Manual Override)</small>' : ''}
+                            </h3>
+                            <p><strong>จำนวน:</strong> ${category.grades.length} grades | <strong>Default:</strong> ${category.defaultFontSize}px</p>
+                            <div>
+                    `;
+                    
+                    category.grades.forEach(grade => {
+                        html += `<span class="grade-item">${grade.grade} (${grade.length} chars)</span>`;
+                    });
+                    
+                    html += '</div></div>';
+                }
+            });
+            
+            resultsDiv.innerHTML = html;
+        }
+
+        // Global functions
+        window.setManualFontSize = function() {
+            const category = document.getElementById('categorySelect').value;
+            const fontSize = parseInt(document.getElementById('fontSizeInput').value);
+            
+            if (gradeCategories[category]) {
+                gradeCategories[category].manualFontSize = fontSize;
+                console.log(`✅ Set manual font size for "${gradeCategories[category].name}": ${fontSize}px`);
+                displayAnalysis();
+                
+                // แสดงคำแนะนำ
+                alert(`✅ Font size updated!\nCategory: ${gradeCategories[category].name}\nNew size: ${fontSize}px\n\nโปรด refresh หน้า hd_report.html เพื่อดูผลลัพธ์`);
+            }
+        };
+
+        window.resetToDefault = function() {
+            const category = document.getElementById('categorySelect').value;
+            
+            if (gradeCategories[category]) {
+                gradeCategories[category].manualFontSize = null;
+                console.log(`🔄 Reset "${gradeCategories[category].name}" to default size`);
+                displayAnalysis();
+            }
+        };
+
+        window.displayAnalysis = displayAnalysis;
+
+        // Initialize
+        displayAnalysis();
+    </script>
+</body>
+</html>

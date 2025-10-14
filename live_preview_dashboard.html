@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 Live Preview & Grade Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+        }
+
+        /* Dashboard Layout */
+        .dashboard-layout {
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            height: 100vh;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        /* Control Panel Styles */
+        .control-panel {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .panel-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            margin: -20px -20px 20px -20px;
+            border-radius: 12px 12px 0 0;
+            text-align: center;
+        }
+
+        .category-section {
+            margin: 15px 0;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .category-section:hover {
+            border-color: #007bff;
+            box-shadow: 0 2px 8px rgba(0,123,255,0.1);
+        }
+
+        .category-header {
+            font-weight: bold;
+            color: #495057;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .font-size-display {
+            background: #007bff;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .manual-override {
+            background: #28a745 !important;
+        }
+
+        .grade-samples {
+            font-size: 12px;
+            color: #6c757d;
+            margin: 8px 0;
+            font-style: italic;
+        }
+
+        .control-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            align-items: center;
+        }
+
+        .font-input {
+            width: 80px;
+            padding: 6px 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #0056b3;
+            transform: translateY(-1px);
+        }
+
+        .btn-reset {
+            background: #dc3545;
+        }
+
+        .btn-reset:hover {
+            background: #c82333;
+        }
+
+        .btn-apply {
+            background: #28a745;
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .btn-apply:hover {
+            background: #218838;
+        }
+
+        /* Preview Container */
+        .preview-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .preview-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #495057;
+        }
+
+        .print-btn {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .print-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+        }
+
+        /* Preview Page Styles */
+        .preview-page {
+            background-image: url(images/polimaxx.jpg);
+            background-size: cover;
+            background-position: center;
+            width: 100%;
+            height: 650px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            transform: scale(0.85);
+            transform-origin: top center;
+        }
+
+        /* Removed old positioning styles - now using dynamic positioning from hd_report.html */
+
+        /* Status Messages */
+        .status-message {
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+
+        .status-success {
+            background: #d1edff;
+            border: 1px solid #007bff;
+            color: #0056b3;
+        }
+
+        .status-warning {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            color: #856404;
+        }
+
+        /* Print Styles */
+        @media print {
+            .control-panel,
+            .preview-header,
+            .dashboard-layout {
+                display: none !important;
+            }
+            
+            .preview-container {
+                margin: 0;
+                padding: 0;
+                box-shadow: none;
+                border-radius: 0;
+            }
+            
+            .preview-page {
+                transform: none;
+                width: 100vw;
+                height: 100vh;
+                border: none;
+                border-radius: 0;
+            }
+            
+            @page {
+                size: A4 landscape;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <div class="panel-header">
+                <h2>🎛️ Font Size Controls</h2>
+                <p style="margin: 5px 0 0 0; opacity: 0.9;">Adjust grade font sizes in real-time</p>
+            </div>
+
+            <div id="categoryControls">
+                <!-- Categories will be populated by JavaScript -->
+            </div>
+
+            <!-- Position Controls Section -->
+            <div style="margin: 20px 0; padding: 15px; background: #e3f2fd; border-radius: 8px; border-left: 4px solid #2196f3;">
+                <h3 style="margin: 0 0 15px 0; color: #1976d2; font-size: 16px;">📐 Position Controls</h3>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px;">
+                    <div>
+                        <label style="display: block; font-size: 12px; color: #666; margin-bottom: 4px;">Right Offset (px)</label>
+                        <input type="number" id="gradeRightOffset" value="30" min="0" max="200" 
+                               style="width: 100%; padding: 6px; border: 1px solid #ddd; border-radius: 4px; text-align: center;">
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 12px; color: #666; margin-bottom: 4px;">Top Offset (px)</label>
+                        <input type="number" id="gradeTopOffset" value="-35" min="-100" max="100" 
+                               style="width: 100%; padding: 6px; border: 1px solid #ddd; border-radius: 4px; text-align: center;">
+                    </div>
+                </div>
+                
+                <div style="display: flex; gap: 8px;">
+                    <button class="btn" onclick="updateGradePosition()" style="flex: 1; font-size: 12px;">
+                        📍 Update Position
+                    </button>
+                    <button class="btn btn-reset" onclick="resetGradePosition()" style="flex: 1; font-size: 12px;">
+                        🔄 Reset Default
+                    </button>
+                </div>
+                
+                <div style="margin-top: 10px; padding: 8px; background: rgba(33, 150, 243, 0.1); border-radius: 4px; font-size: 11px; color: #1976d2;">
+                    <strong>💡 Current:</strong> <span id="currentPosition">right: 30px, top: -35px</span>
+                </div>
+            </div>
+
+            <div style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+                <button class="btn btn-apply" onclick="applyChangesToReport()" style="width: 100%; margin-bottom: 10px;">
+                    🚀 Apply to Real Report
+                </button>
+                <div class="status-message status-warning">
+                    <strong>💡 Tip:</strong> ปรับค่าให้พอใจแล้วคลิก "Apply to Real Report" จากนั้นไป hd_report.html และกด Ctrl+P
+                </div>
+                <div class="status-message status-success" style="margin-top: 10px;">
+                    <strong>🎯 Focus Preview:</strong> แสดงเฉพาะ Grade font size + position ใน preview box (ด้านขวาบน)
+                </div>
+            </div>
+        </div>
+
+        <!-- Preview Container -->
+        <div class="preview-container">
+            <div class="preview-header">
+                <div class="preview-title">📋 Live Preview</div>
+                <button class="print-btn" onclick="printPreview()">🖨️ Print This Preview</button>
+            </div>
+            
+            <div class="preview-page" id="previewPage">
+                <!-- Preview content will be populated by JavaScript -->
+            </div>
+
+            <div id="statusMessages" style="margin-top: 15px;">
+                <!-- Status messages will appear here -->
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        // Sample data for preview
+        const previewData = {
+            grade: "P901BK-LS/750",
+            netweight: "750",
+            lot: "7257566698",
+            title1: "HDPE",
+            title2: "HIGHT DENSITY POLYETHYLENE",
+            sirim_title1: "Certified to MS1058 : PART 1 : 2005",
+            sirim_title2: "Certified No. : PC004152",
+            sirim_title3: "PE100",
+            controlprint: "3"
+        };
+
+        // Position settings
+        let gradePosition = {
+            rightOffset: 30,
+            topOffset: -35
+        };
+
+        // Grade Categories with Manual Override capability
+        let gradeCategories = {
+            short: {
+                name: 'Short Grades (≤12 chars)',
+                defaultFontSize: 60,
+                manualFontSize: null,
+                samples: ['P901BK/750', 'P921BK/750', 'P301BK/750'],
+                condition: (g) => g.length <= 12 && !g.includes('SUB') && !g.includes('OFF GRADE')
+            },
+            medium: {
+                name: 'Medium Grades (13-15 chars)',
+                defaultFontSize: 50,
+                manualFontSize: null,
+                samples: ['P901BK-LS/750', 'P901BK-SP/750', 'P901BK-RC/750'],
+                condition: (g) => g.length >= 13 && g.length <= 15 && !g.includes('SUB') && !g.includes('OFF GRADE')
+            },
+            long: {
+                name: 'Long Grades (≥16 chars)',
+                defaultFontSize: 42,
+                manualFontSize: null,
+                samples: ['P901BK/SB/18000'],
+                condition: (g) => g.length >= 16 && !g.includes('SUB') && !g.includes('OFF GRADE')
+            },
+            sub: {
+                name: 'SUB Grades',
+                defaultFontSize: 45,
+                manualFontSize: null,
+                samples: ['AM3245PC SUB/750', 'BM3245PC SUB/750'],
+                condition: (g) => g.includes('SUB')
+            },
+            offGrade: {
+                name: 'OFF Grade',
+                defaultFontSize: 38,
+                manualFontSize: null,
+                samples: ['OGH OFF GRADE/750'],
+                condition: (g) => g.includes('OFF GRADE')
+            }
+        };
+
+        function getFontSizeForGrade(grade) {
+            for (const [categoryKey, category] of Object.entries(gradeCategories)) {
+                if (category.condition(grade)) {
+                    const fontSize = category.manualFontSize || category.defaultFontSize;
+                    return {
+                        category: category.name,
+                        fontSize: fontSize,
+                        isManualOverride: category.manualFontSize !== null
+                    };
+                }
+            }
+            return { category: 'Unknown', fontSize: 50, isManualOverride: false };
+        }
+
+        function createCategoryControls() {
+            const container = document.getElementById('categoryControls');
+            let html = '';
+
+            Object.entries(gradeCategories).forEach(([key, category]) => {
+                const currentFontSize = category.manualFontSize || category.defaultFontSize;
+                const isOverride = category.manualFontSize !== null;
+
+                html += `
+                    <div class="category-section">
+                        <div class="category-header">
+                            <span>${category.name}</span>
+                            <span class="font-size-display ${isOverride ? 'manual-override' : ''}" id="display-${key}">
+                                ${currentFontSize}px
+                            </span>
+                        </div>
+                        <div class="grade-samples">
+                            Samples: ${category.samples.join(', ')}
+                        </div>
+                        <div class="control-group">
+                            <input type="number" class="font-input" id="input-${key}" 
+                                   value="${currentFontSize}" min="20" max="80" step="2">
+                            <button class="btn" onclick="updateFontSize('${key}')">Set</button>
+                            <button class="btn btn-reset" onclick="resetFontSize('${key}')">Reset</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function updatePreview() {
+            const gradeResult = getFontSizeForGrade(previewData.grade);
+            
+            const previewPage = document.getElementById('previewPage');
+            previewPage.innerHTML = `
+                <!-- Grade Position Preview - แสดงตำแหน่งจริงที่จะใช้ใน hd_report.html -->
+                <div id="gradePositionPreview" style="
+                    position: absolute; 
+                    right: ${gradePosition.rightOffset}px; 
+                    top: ${Math.max(gradePosition.topOffset + 50, 10)}px; 
+                    font-size: ${gradeResult.fontSize}px;
+                    color: black; 
+                    margin: 0; 
+                    text-align: right; 
+                    white-space: nowrap;
+                    font-weight: bold;
+                    background: rgba(255,255,255,0.95);
+                    padding: 4px 8px;
+                    border-radius: 6px;
+                    border: 2px solid #667eea;
+                    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+                ">${previewData.grade}</div>
+                
+                <!-- Grade Info Box - ย้ายไปด้านซ้ายล่าง -->
+                <div style="
+                    position: absolute; 
+                    bottom: 20px; 
+                    left: 20px; 
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    color: white;
+                    padding: 15px 20px;
+                    border-radius: 10px;
+                    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+                    border: 3px solid #fff;
+                    min-width: 320px;
+                    max-width: 350px;
+                ">
+                    <div style="font-size: 14px; opacity: 0.9; margin-bottom: 8px; text-align: center;">
+                        📊 Current Settings
+                    </div>
+                    <div style="
+                        font-size: 18px; 
+                        font-weight: bold; 
+                        text-align: center;
+                        white-space: nowrap;
+                        text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+                        margin-bottom: 8px;
+                    ">${previewData.grade}</div>
+                    <div style="font-size: 12px; opacity: 0.9; text-align: center; line-height: 1.4;">
+                        <strong>Font:</strong> ${gradeResult.fontSize}px (${gradeResult.category})<br>
+                        <strong>Position:</strong> right: ${gradePosition.rightOffset}px, top: ${gradePosition.topOffset}px<br>
+                        <strong>Status:</strong> ${gradeResult.isManualOverride ? '🟢 Manual Override' : '🔵 Default'}
+                    </div>
+                </div>
+                
+                <!-- Preview Mode Badge - เล็กลง -->
+                <div style="
+                    position: absolute; 
+                    top: 20px; 
+                    left: 20px; 
+                    background: rgba(40, 167, 69, 0.9);
+                    color: white;
+                    padding: 8px 12px;
+                    border-radius: 6px;
+                    font-size: 12px;
+                    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+                    max-width: 200px;
+                ">
+                    🎯 <strong>Live Preview Mode</strong><br>
+                    <span style="opacity: 0.9; font-size: 11px;">Grade positioning test</span>
+                </div>
+                
+                <!-- Instructions - ย้ายไปด้านขวาล่าง -->
+                <div style="
+                    position: absolute; 
+                    bottom: 20px; 
+                    right: 20px; 
+                    background: rgba(255,255,255,0.95);
+                    color: #495057;
+                    padding: 12px 16px;
+                    border-radius: 8px;
+                    font-size: 13px;
+                    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+                    border-left: 4px solid #007bff;
+                    max-width: 280px;
+                ">
+                    <strong>💡 How to use:</strong><br>
+                    1. ปรับ font size + position ในแผงซ้าย<br>
+                    2. ดู Grade preview ด้านขวาบน<br>
+                    3. คลิก "Apply to Real Report" เมื่อพอใจ<br>
+                    4. Copy โค้ดไป hd_report.html แล้วกด Ctrl+P
+                </div>
+                
+            `;
+        }
+
+        // Logo Positioning Logic (คัดลอกจาก hd_report.html)
+        function getLogoPositions(controlprint) {
+            const control = parseInt(controlprint, 10);
+            
+            // กรณีที่ 1: แสดงเฉพาะ Sirim (controlprint = 1) - วางกึ่งกลาง
+            if (control === 1) {
+                return {
+                    mfgLeft: null,
+                    qrLeft: null,
+                    sirimLeft: 180,
+                };
+            }
+            
+            // กรณีที่ 2: แสดงเฉพาะ MFG+QR (controlprint = 2) - วางกึ่งกลาง
+            if (control === 2) {
+                return {
+                    mfgLeft: 160,
+                    qrLeft: 280,
+                    sirimLeft: null,
+                };
+            }
+            
+            // กรณีที่ 3: แสดงทั้งหมด (controlprint = 3) - กระจายแบบ balanced
+            return {
+                mfgLeft: 50,
+                qrLeft: 200,
+                sirimLeft: 350,
+            };
+        }
+
+        // Global functions
+        window.updateFontSize = function(categoryKey) {
+            const input = document.getElementById(`input-${categoryKey}`);
+            const fontSize = parseInt(input.value);
+            
+            if (fontSize >= 20 && fontSize <= 80) {
+                gradeCategories[categoryKey].manualFontSize = fontSize;
+                
+                // Update display
+                const display = document.getElementById(`display-${categoryKey}`);
+                display.textContent = `${fontSize}px`;
+                display.classList.add('manual-override');
+                
+                // Update preview
+                updatePreview();
+                
+                showStatusMessage(`✅ Updated ${gradeCategories[categoryKey].name} to ${fontSize}px`, 'success');
+            } else {
+                showStatusMessage('❌ Font size must be between 20-80px', 'error');
+            }
+        };
+
+        window.resetFontSize = function(categoryKey) {
+            gradeCategories[categoryKey].manualFontSize = null;
+            
+            const defaultSize = gradeCategories[categoryKey].defaultFontSize;
+            const input = document.getElementById(`input-${categoryKey}`);
+            const display = document.getElementById(`display-${categoryKey}`);
+            
+            input.value = defaultSize;
+            display.textContent = `${defaultSize}px`;
+            display.classList.remove('manual-override');
+            
+            updatePreview();
+            showStatusMessage(`🔄 Reset ${gradeCategories[categoryKey].name} to default (${defaultSize}px)`, 'success');
+        };
+
+        // Position control functions
+        window.updateGradePosition = function() {
+            const rightOffset = parseInt(document.getElementById('gradeRightOffset').value);
+            const topOffset = parseInt(document.getElementById('gradeTopOffset').value);
+            
+            gradePosition.rightOffset = rightOffset;
+            gradePosition.topOffset = topOffset;
+            
+            // Update display
+            document.getElementById('currentPosition').textContent = `right: ${rightOffset}px, top: ${topOffset}px`;
+            
+            // Update preview
+            updatePreview();
+            
+            showStatusMessage(`📍 Position updated: right: ${rightOffset}px, top: ${topOffset}px`, 'success');
+        };
+
+        window.resetGradePosition = function() {
+            gradePosition.rightOffset = 30;
+            gradePosition.topOffset = -35;
+            
+            document.getElementById('gradeRightOffset').value = 30;
+            document.getElementById('gradeTopOffset').value = -35;
+            document.getElementById('currentPosition').textContent = 'right: 30px, top: -35px';
+            
+            updatePreview();
+            showStatusMessage('🔄 Position reset to default', 'success');
+        };
+
+        window.applyChangesToReport = function() {
+            // Generate complete code snippet including position
+            let codeSnippet = 'Copy these values to hd_report.html:\\n\\n';
+            
+            // Font size changes
+            let hasChanges = false;
+            Object.entries(gradeCategories).forEach(([key, category]) => {
+                if (category.manualFontSize !== null) {
+                    codeSnippet += `${key}: { manualFontSize: ${category.manualFontSize} }\\n`;
+                    hasChanges = true;
+                }
+            });
+            
+            // Position changes
+            if (gradePosition.rightOffset !== 30 || gradePosition.topOffset !== -35) {
+                codeSnippet += `\\nGrade Position:\\nadjustGradePosition(data.grade, ${gradePosition.rightOffset}, ${gradePosition.topOffset})\\n`;
+                hasChanges = true;
+            }
+            
+            if (hasChanges) {
+                showStatusMessage(
+                    `🚀 Settings applied! Check console for code snippet and update hd_report.html, then use Ctrl+P to print.`,
+                    'success'
+                );
+                console.log('=== COPY TO hd_report.html ===');
+                console.log(codeSnippet);
+                console.log('==============================');
+            } else {
+                showStatusMessage('ℹ️ No changes to apply - using default settings', 'warning');
+            }
+        };
+
+        window.printPreview = function() {
+            window.print();
+        };
+
+        function showStatusMessage(message, type) {
+            const container = document.getElementById('statusMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `status-message status-${type === 'success' ? 'success' : 'warning'}`;
+            messageDiv.innerHTML = message;
+            
+            container.appendChild(messageDiv);
+            
+            // Remove after 5 seconds
+            setTimeout(() => {
+                if (messageDiv.parentNode) {
+                    messageDiv.parentNode.removeChild(messageDiv);
+                }
+            }, 5000);
+        }
+
+        // Add real-time position updates
+        function setupPositionControls() {
+            const rightInput = document.getElementById('gradeRightOffset');
+            const topInput = document.getElementById('gradeTopOffset');
+            
+            // Real-time updates while typing
+            rightInput.addEventListener('input', function() {
+                gradePosition.rightOffset = parseInt(this.value) || 0;
+                updatePositionDisplay();
+                updatePreview();
+            });
+            
+            topInput.addEventListener('input', function() {
+                gradePosition.topOffset = parseInt(this.value) || 0;
+                updatePositionDisplay();
+                updatePreview();
+            });
+        }
+
+        function updatePositionDisplay() {
+            document.getElementById('currentPosition').textContent = 
+                `right: ${gradePosition.rightOffset}px, top: ${gradePosition.topOffset}px`;
+        }
+
+        // Initialize
+        createCategoryControls();
+        updatePreview();
+        
+        // Setup position controls after DOM is ready
+        setTimeout(() => {
+            setupPositionControls();
+        }, 100);
+    </script>
+</body>
+</html>

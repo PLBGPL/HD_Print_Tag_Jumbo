@@ -34,6 +34,325 @@
             color: white !important;
             font-weight: 600 !important;
         }
+
+        /* Selected Row Styling */
+        .data-table-row.selected {
+            background-color: #3b82f6 !important; /* blue-500 */
+            color: white !important;
+            transform: scale(1.01);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+        }
+        
+        .data-table-row.selected td {
+            color: white !important;
+            font-weight: 600 !important;
+        }
+
+        /* Enhanced Loading States */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            backdrop-filter: blur(4px);
+        }
+
+        .loading-spinner {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 300px;
+            width: 90%;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #e5e7eb;
+            border-top: 4px solid #3b82f6;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .pulse-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #3b82f6;
+            margin: 0 2px;
+            animation: pulse-dot 1.5s infinite ease-in-out;
+        }
+
+        .pulse-dot:nth-child(1) { animation-delay: -0.3s; }
+        .pulse-dot:nth-child(2) { animation-delay: -0.15s; }
+        .pulse-dot:nth-child(3) { animation-delay: 0s; }
+
+        @keyframes pulse-dot {
+            0%, 80%, 100% {
+                transform: scale(0.8);
+                opacity: 0.5;
+            }
+            40% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        /* Button Loading States */
+        .btn-loading {
+            position: relative;
+            color: transparent !important;
+        }
+
+        .btn-loading::after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            top: 50%;
+            left: 50%;
+            margin-left: -10px;
+            margin-top: -10px;
+            border: 2px solid transparent;
+            border-top-color: currentColor;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        /* Enhanced Form Input States */
+        .form-input-success {
+            border-color: #10b981 !important;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1) !important;
+        }
+
+        .form-input-error {
+            border-color: #ef4444 !important;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+        }
+
+        .form-input-loading {
+            background-image: url("data:image/svg+xml,%3csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3e%3cg fill='none' fill-rule='evenodd'%3e%3cg fill='%239fa6b2' fill-opacity='0.4'%3e%3cpath d='m10 20c-5.5228475 0-10-4.4771525-10-10s4.4771525-10 10-10 10 4.4771525 10 10-4.4771525 10-10 10zm0-5.5c2.4852814 0 4.5-2.0147186 4.5-4.5s-2.0147186-4.5-4.5-4.5-4.5 2.0147186-4.5 4.5 2.0147186 4.5 4.5 4.5z'/%3e%3c/g%3e%3c/g%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 16px;
+            animation: spin 2s linear infinite;
+        }
+
+        /* Status Messages Enhancement */
+        .status-success {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border: none;
+            animation: slideInFromTop 0.5s ease-out;
+        }
+
+        .status-warning {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+            border: none;
+            animation: slideInFromTop 0.5s ease-out;
+        }
+
+        .status-error {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            border: none;
+            animation: slideInFromTop 0.5s ease-out;
+        }
+
+        .status-info {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            border: none;
+            animation: slideInFromTop 0.5s ease-out;
+        }
+
+        @keyframes slideInFromTop {
+            0% {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile Responsive Improvements */
+        @media (max-width: 768px) {
+            /* Container padding */
+            .max-w-7xl {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+
+            /* Title responsive */
+            h1.text-4xl {
+                font-size: 2rem !important;
+                line-height: 2.5rem !important;
+                margin-bottom: 1.5rem !important;
+            }
+
+            /* Form responsive */
+            .form-responsive {
+                padding: 1rem !important;
+                margin-bottom: 1.5rem !important;
+            }
+
+            /* Grid responsive */
+            .grid-responsive {
+                grid-template-columns: 1fr !important;
+                gap: 1rem !important;
+            }
+
+            /* Input responsive */
+            .input-responsive {
+                padding: 0.75rem 1rem !important;
+                font-size: 1rem !important;
+            }
+
+            /* Button responsive */
+            .btn-responsive {
+                width: 100% !important;
+                padding: 0.875rem 1.5rem !important;
+                font-size: 1rem !important;
+                margin-bottom: 0.5rem !important;
+            }
+
+            /* Table responsive */
+            .table-responsive {
+                font-size: 0.875rem !important;
+            }
+
+            .table-responsive th {
+                padding: 0.75rem 0.5rem !important;
+                font-size: 0.75rem !important;
+                height: auto !important;
+            }
+
+            .table-responsive td {
+                padding: 0.75rem 0.5rem !important;
+                font-size: 0.875rem !important;
+            }
+
+            /* Search responsive */
+            .search-responsive {
+                padding: 1rem !important;
+                margin-bottom: 1rem !important;
+            }
+
+            /* Status message responsive */
+            .status-responsive {
+                margin: 0.5rem !important;
+                padding: 0.75rem 1rem !important;
+                font-size: 0.875rem !important;
+            }
+
+            /* Data controls responsive */
+            .controls-responsive {
+                flex-direction: column !important;
+                gap: 1rem !important;
+                align-items: stretch !important;
+            }
+
+            .controls-responsive .flex {
+                flex-direction: column !important;
+                align-items: flex-start !important;
+                gap: 0.5rem !important;
+            }
+
+            /* Pagination responsive */
+            .pagination-responsive {
+                flex-direction: column !important;
+                gap: 1rem !important;
+                text-align: center !important;
+            }
+
+            .pagination-responsive button {
+                width: 100% !important;
+            }
+
+            /* Checkbox grid responsive */
+            .checkbox-responsive {
+                grid-template-columns: 1fr 1fr !important;
+                gap: 0.75rem !important;
+            }
+
+            /* Loading overlay responsive */
+            .loading-spinner {
+                margin: 1rem;
+                padding: 1.5rem;
+                max-width: 280px;
+            }
+
+            .spinner {
+                width: 40px;
+                height: 40px;
+                margin-bottom: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            /* Extra small devices */
+            .checkbox-responsive {
+                grid-template-columns: 1fr !important;
+            }
+
+            .loading-spinner {
+                padding: 1rem;
+                max-width: 260px;
+            }
+
+            h1.text-4xl {
+                font-size: 1.75rem !important;
+                line-height: 2rem !important;
+            }
+        }
+
+        /* Dark mode support (optional) */
+        @media (prefers-color-scheme: dark) {
+            .loading-spinner {
+                background: #1f2937;
+                color: #f9fafb;
+            }
+
+            .spinner {
+                border-color: #374151;
+                border-top-color: #60a5fa;
+            }
+        }
+
+        /* Smooth transitions for all interactive elements */
+        * {
+            transition: all 0.2s ease-in-out;
+        }
+
+        /* Focus improvements for accessibility */
+        input:focus, select:focus, button:focus {
+            outline: 2px solid #3b82f6;
+            outline-offset: 2px;
+        }
+
+        /* Enhanced hover effects */
+        .hover-lift:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
     </style>
 </head>
 
@@ -41,14 +360,14 @@
     <div class="max-w-7xl mx-auto p-6">
         <h1 class="text-4xl font-bold text-gray-800 mb-8 text-center">HDPE Print Tag Jumbo</h1>
         
-        <form class="bg-white rounded-lg shadow-lg p-8 mb-8">
+        <form class="bg-white rounded-lg shadow-lg p-8 mb-8 form-responsive hover-lift">
             <!-- Form Fields Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8 grid-responsive">
                 <!-- Lot Field -->
                 <div class="space-y-2">
                     <label for="lot" class="block text-sm font-semibold text-gray-700">Lot</label>
                     <input type="number" id="lot" 
-                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-200" 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-200 input-responsive" 
                            placeholder="ใส่ Lot การผลิต" 
                            maxlength="10" 
                            pattern="[0-9]{1,10}" 
@@ -61,7 +380,7 @@
                 <div class="space-y-2">
                     <label for="grade" class="block text-sm font-semibold text-gray-700">Grade</label>
                     <input type="text" id="grade" 
-                           class="w-full px-4 py-3 border border-gray-300 rounded-lg bg-gray-100 cursor-not-allowed" 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg bg-gray-100 cursor-not-allowed input-responsive" 
                            readonly>
                     <span id="grade-error" class="text-red-500 text-sm hidden"></span>
                 </div>
@@ -70,7 +389,7 @@
                 <div class="space-y-2">
                     <label for="netweight" class="block text-sm font-semibold text-gray-700">Net Weight</label>
                     <input type="number" id="netweight" 
-                           class="w-full px-4 py-3 border border-gray-300 rounded-lg bg-gray-100 cursor-not-allowed" 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg bg-gray-100 cursor-not-allowed input-responsive" 
                            readonly>
                     <span id="netweight-error" class="text-red-500 text-sm hidden"></span>
                 </div>
@@ -79,7 +398,7 @@
                 <div class="space-y-2">
                     <label for="tis" class="block text-sm font-semibold text-gray-700">เครื่องหมาย มอก</label>
                     <input type="text" id="tis" 
-                           class="w-full px-4 py-3 border border-gray-300 rounded-lg bg-gray-100 cursor-not-allowed" 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg bg-gray-100 cursor-not-allowed input-responsive" 
                            readonly>
                 </div>
 
@@ -87,7 +406,7 @@
                 <div class="space-y-2">
                     <label for="shift" class="block text-sm font-semibold text-gray-700">Shift</label>
                     <select id="shift" name="shift" 
-                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-200">
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-200 input-responsive">
                         <option value="M">กะเช้า</option>
                         <option value="E">กะบ่าย</option>
                         <option value="N">กะดึก</option>
@@ -98,7 +417,7 @@
                 <div class="space-y-2">
                     <label for="idate" class="block text-sm font-semibold text-gray-700">Date</label>
                     <select id="idate" name="idate" 
-                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-200">
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-200 input-responsive">
                         <option value="1">1</option>
                         <option value="2">2</option>
                         <option value="3">3</option>
@@ -137,7 +456,7 @@
                 <div class="space-y-2">
                     <label for="frompage" class="block text-sm font-semibold text-gray-700">From Page</label>
                     <input type="number" id="frompage" 
-                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-200" 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-200 input-responsive" 
                            pattern="[0-9]+" 
                            title="กรุณากรอกค่าตัวเลขที่มากกว่าหรือเท่ากับ 0">
                     <span id="frompage-error" class="text-red-500 text-sm hidden"></span>
@@ -147,7 +466,7 @@
                 <div class="space-y-2">
                     <label for="topage" class="block text-sm font-semibold text-gray-700">To Page</label>
                     <input type="number" id="topage" 
-                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-200" 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-200 input-responsive" 
                            pattern="[0-9]+" 
                            title="กรุณากรอกค่าตัวเลขที่มากกว่าหรือเท่ากับ 0">
                     <span id="topage-error" class="text-red-500 text-sm hidden"></span>
@@ -157,7 +476,7 @@
             <!-- Control Print Checkboxes -->
             <div class="mb-8">
                 <label class="block text-sm font-semibold text-gray-700 mb-4">การแสดงผล:</label>
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 checkbox-responsive">
                     <div class="flex items-center space-x-3">
                         <input type="checkbox" id="ft" name="controlprint" value="8"
                                class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
@@ -184,29 +503,29 @@
             <!-- Action Buttons -->
             <div class="flex flex-wrap gap-4 justify-center">
                 <button id="btn_hd_push" type="submit"
-                        class="px-8 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 transition duration-200 transform hover:scale-105">
+                        class="px-8 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 transition duration-200 transform hover:scale-105 btn-responsive">
                     Submit
                 </button>
                 <button id="btn_view_report" type="button" disabled
-                        class="px-8 py-3 bg-gray-400 text-white font-semibold rounded-lg cursor-not-allowed opacity-50">
+                        class="px-8 py-3 bg-gray-400 text-white font-semibold rounded-lg cursor-not-allowed opacity-50 btn-responsive">
                     ดูรายงาน
                 </button>
             </div>
         </form>
 
         <!-- Search Container -->
-        <div class="bg-white rounded-lg shadow-lg p-6 mb-6">
+        <div class="bg-white rounded-lg shadow-lg p-6 mb-6 search-responsive hover-lift">
             <div class="flex items-center space-x-4">
                 <div class="flex-1">
                     <input type="text" id="searchInput" 
-                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-200" 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-200 input-responsive" 
                            placeholder="🔍 ค้นหา Grade...">
                 </div>
             </div>
         </div>
 
         <!-- Status Message -->
-        <div id="statusMessage" class="mb-4 p-4 rounded-lg hidden"></div>
+        <div id="statusMessage" class="mb-4 p-4 rounded-lg hidden status-responsive"></div>
 
         <!-- Preloader -->
         <div id="preloader" class="mb-4 p-8 bg-white rounded-lg shadow-lg text-center">
@@ -215,8 +534,8 @@
         </div>
 
         <!-- Data Controls -->
-        <div id="dataControls" class="mb-4 p-4 bg-white rounded-lg shadow-lg hidden">
-            <div class="flex items-center justify-between">
+        <div id="dataControls" class="mb-4 p-4 bg-white rounded-lg shadow-lg hidden hover-lift">
+            <div class="flex items-center justify-between controls-responsive">
                 <div class="flex items-center space-x-4">
                     <span class="text-sm font-medium text-gray-600">แหล่งข้อมูล:</span>
                     <span id="dataSource" class="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-sm font-medium"></span>
@@ -229,9 +548,9 @@
         </div>
 
         <!-- Data Table -->
-        <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+        <div class="bg-white rounded-lg shadow-lg overflow-hidden hover-lift">
             <div class="overflow-x-auto">
-                <table id="dataTable" class="w-full">
+                <table id="dataTable" class="w-full table-responsive">
                     <thead class="bg-gradient-to-r from-blue-600 to-blue-700 border-b-4 border-blue-800">
                         <tr>
                             <th class="px-8 py-10 text-left text-xl font-black uppercase tracking-widest shadow-lg" 
@@ -252,7 +571,7 @@
         </div>
 
         <!-- Pagination -->
-        <div class="flex items-center justify-between mt-6 p-4 bg-white rounded-lg shadow">
+        <div class="flex items-center justify-between mt-6 p-4 bg-white rounded-lg shadow hover-lift pagination-responsive">
             <button id="prevPage" disabled
                     class="px-6 py-2 bg-gray-300 text-gray-500 font-medium rounded-lg cursor-not-allowed opacity-50">
                 ก่อนหน้า
@@ -265,51 +584,172 @@
         </div>
     </div>
 
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">กำลังโหลดข้อมูล</h3>
+            <p class="text-sm text-gray-600 mb-4">
+                <span id="loadingText">กำลังเชื่อมต่อกับ Google Apps Script API</span>
+                <span class="pulse-dot"></span>
+                <span class="pulse-dot"></span>
+                <span class="pulse-dot"></span>
+            </p>
+            <div class="text-xs text-gray-500">
+                <div id="loadingProgress">กรุณารอสักครู่...</div>
+            </div>
+        </div>
+    </div>
+
     <!-- Scripts -->
     <script type="module" src="js/hdpe_pellet.js"></script>
     <script type="module" src="js/script_hdpe.js"></script>
     <script src="js/sweetalert2.all.min.js"></script>
     
-    <!-- Tailwind Dynamic Styling for Active States -->
+    <!-- Enhanced Dynamic Styling and Loading Management -->
     <script>
-        // Enable/Disable button styling
+        // Loading Management
+        window.LoadingManager = {
+            show: function(text = 'กำลังโหลดข้อมูล...', progress = '') {
+                const overlay = document.getElementById('loadingOverlay');
+                const loadingText = document.getElementById('loadingText');
+                const loadingProgress = document.getElementById('loadingProgress');
+                
+                if (overlay) {
+                    overlay.style.display = 'flex';
+                    if (loadingText) loadingText.textContent = text;
+                    if (loadingProgress) loadingProgress.textContent = progress;
+                }
+            },
+            
+            hide: function() {
+                const overlay = document.getElementById('loadingOverlay');
+                if (overlay) {
+                    overlay.style.display = 'none';
+                }
+            },
+            
+            updateText: function(text, progress = '') {
+                const loadingText = document.getElementById('loadingText');
+                const loadingProgress = document.getElementById('loadingProgress');
+                
+                if (loadingText) loadingText.textContent = text;
+                if (loadingProgress) loadingProgress.textContent = progress;
+            }
+        };
+
+        // Enhanced Button States
+        window.ButtonManager = {
+            setLoading: function(buttonId, loadingText = 'กำลังประมวลผล...') {
+                const btn = document.getElementById(buttonId);
+                if (btn) {
+                    btn.disabled = true;
+                    btn.classList.add('btn-loading');
+                    btn.setAttribute('data-original-text', btn.textContent);
+                    btn.textContent = loadingText;
+                }
+            },
+            
+            setNormal: function(buttonId) {
+                const btn = document.getElementById(buttonId);
+                if (btn) {
+                    btn.disabled = false;
+                    btn.classList.remove('btn-loading');
+                    const originalText = btn.getAttribute('data-original-text');
+                    if (originalText) {
+                        btn.textContent = originalText;
+                        btn.removeAttribute('data-original-text');
+                    }
+                }
+            },
+            
+            setSuccess: function(buttonId) {
+                const btn = document.getElementById(buttonId);
+                if (btn) {
+                    btn.classList.remove('btn-loading');
+                    btn.className = btn.className.replace(/bg-\w+-\d+/, 'bg-green-600').replace(/hover:bg-\w+-\d+/, 'hover:bg-green-700');
+                }
+            },
+            
+            setError: function(buttonId) {
+                const btn = document.getElementById(buttonId);
+                if (btn) {
+                    btn.classList.remove('btn-loading');
+                    btn.className = btn.className.replace(/bg-\w+-\d+/, 'bg-red-600').replace(/hover:bg-\w+-\d+/, 'hover:bg-red-700');
+                }
+            }
+        };
+
+        // Enhanced Status Message Manager
+        window.StatusManager = {
+            show: function(message, type = 'info', duration = 5000) {
+                const statusElement = document.getElementById('statusMessage');
+                if (statusElement) {
+                    statusElement.textContent = message;
+                    statusElement.className = `mb-4 p-4 rounded-lg status-responsive status-${type}`;
+                    statusElement.classList.remove('hidden');
+                    
+                    if (duration > 0) {
+                        setTimeout(() => this.hide(), duration);
+                    }
+                }
+            },
+            
+            hide: function() {
+                const statusElement = document.getElementById('statusMessage');
+                if (statusElement) {
+                    statusElement.classList.add('hidden');
+                }
+            }
+        };
+
+        // Enhanced Form State Manager
+        window.FormManager = {
+            setInputState: function(inputId, state) {
+                const input = document.getElementById(inputId);
+                if (input) {
+                    input.classList.remove('form-input-success', 'form-input-error', 'form-input-loading');
+                    if (state !== 'normal') {
+                        input.classList.add(`form-input-${state}`);
+                    }
+                }
+            },
+            
+            validateLot: function(lotValue) {
+                const lotInput = document.getElementById('lot');
+                const lotError = document.getElementById('lot-error');
+                
+                if (lotInput && lotError) {
+                    const length = lotValue.length;
+                    lotError.textContent = `คุณป้อน ${length} ตัว`;
+                    
+                    if (length === 10) {
+                        this.setInputState('lot', 'success');
+                        lotError.className = 'text-green-500 text-sm font-semibold';
+                        lotError.textContent = `✅ คุณป้อน ${length} ตัว (ครบถ้วน)`;
+                        return true;
+                    } else {
+                        this.setInputState('lot', length > 0 ? 'error' : 'normal');
+                        lotError.className = 'text-red-500 text-sm';
+                        return false;
+                    }
+                }
+                return false;
+            }
+        };
+
+        // Main initialization
         document.addEventListener('DOMContentLoaded', function() {
-            // Function to update button states
+            // Enhanced button states monitoring
             function updateButtonStates() {
                 const reportBtn = document.getElementById('btn_view_report');
                 
-                // This will be updated by script_hdpe.js when form is submitted
-                if (reportBtn && !reportBtn.disabled) {
-                    reportBtn.className = "px-8 py-3 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 focus:ring-4 focus:ring-green-300 transition duration-200 transform hover:scale-105";
+                if (reportBtn && !reportBtn.disabled && !reportBtn.classList.contains('bg-green-600')) {
+                    reportBtn.className = "px-8 py-3 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 focus:ring-4 focus:ring-green-300 transition duration-200 transform hover:scale-105 btn-responsive";
                 }
             }
             
-            // Status message styling
-            const statusMessage = document.getElementById('statusMessage');
-            if (statusMessage) {
-                // This will be updated by script_hdpe.js
-                const observer = new MutationObserver(function(mutations) {
-                    mutations.forEach(function(mutation) {
-                        if (mutation.type === 'childList' || mutation.type === 'characterData') {
-                            const message = statusMessage.textContent.trim();
-                            if (message) {
-                                statusMessage.className = "mb-4 p-4 rounded-lg bg-blue-50 border border-blue-200 text-blue-800";
-                                statusMessage.classList.remove('hidden');
-                            } else {
-                                statusMessage.classList.add('hidden');
-                            }
-                        }
-                    });
-                });
-                
-                observer.observe(statusMessage, {
-                    childList: true,
-                    characterData: true,
-                    subtree: true
-                });
-            }
-            
-            // Pagination button states
+            // Enhanced pagination states
             function updatePaginationStates() {
                 const prevBtn = document.getElementById('prevPage');
                 const nextBtn = document.getElementById('nextPage');
@@ -323,9 +763,27 @@
                 }
             }
             
-            // Monitor for state changes
-            setInterval(updateButtonStates, 500);
-            setInterval(updatePaginationStates, 500);
+            // Enhanced lot input validation
+            const lotInput = document.getElementById('lot');
+            if (lotInput) {
+                lotInput.addEventListener('input', function() {
+                    FormManager.validateLot(this.value);
+                });
+            }
+            
+            // Accessibility improvements
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    LoadingManager.hide();
+                    StatusManager.hide();
+                }
+            });
+            
+            // Monitor for state changes with reduced frequency
+            setInterval(updateButtonStates, 1000);
+            setInterval(updatePaginationStates, 1000);
+            
+            console.log('🎨 Enhanced UI Manager initialized');
         });
     </script>
 </body>

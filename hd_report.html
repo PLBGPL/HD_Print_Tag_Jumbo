@@ -196,6 +196,52 @@
       transform: scale(1.1);
     }
 
+    /* Info Button */
+    .info-btn {
+      position: fixed;
+      bottom: 90px;
+      right: 20px;
+      background: #28a745;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      font-size: 24px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+
+    .info-btn:hover {
+      background: #218838;
+      transform: scale(1.1);
+    }
+
+    /* Binary Button */
+    .binary-btn {
+      position: fixed;
+      bottom: 160px;
+      right: 20px;
+      background: #6f42c1;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      font-size: 24px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+
+    .binary-btn:hover {
+      background: #5a359a;
+      transform: scale(1.1);
+    }
+
     /* Guide Panel */
     .print-guide-panel {
       position: fixed;
@@ -214,6 +260,158 @@
     .print-guide-panel.show {
       display: block;
       animation: slideUp 0.3s ease;
+    }
+
+    /* Info Panel */
+    .info-panel {
+      position: fixed;
+      bottom: 230px;
+      right: 20px;
+      background: white;
+      border: 2px solid #28a745;
+      border-radius: 10px;
+      padding: 20px;
+      width: 400px;
+      max-height: 70vh;
+      overflow-y: auto;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      z-index: 998;
+      display: none;
+    }
+
+    .info-panel.show {
+      display: block;
+      animation: slideUp 0.3s ease;
+    }
+
+    /* Binary Panel */
+    .binary-panel {
+      position: fixed;
+      bottom: 230px;
+      right: 20px;
+      background: white;
+      border: 2px solid #6f42c1;
+      border-radius: 10px;
+      padding: 20px;
+      width: 450px;
+      max-height: 70vh;
+      overflow-y: auto;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      z-index: 997;
+      display: none;
+    }
+
+    .binary-panel.show {
+      display: block;
+      animation: slideUp 0.3s ease;
+    }
+
+    .binary-header {
+      background: #6f42c1;
+      color: white;
+      padding: 10px;
+      margin: -20px -20px 15px -20px;
+      border-radius: 8px 8px 0 0;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .binary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+    }
+
+    .binary-table th,
+    .binary-table td {
+      border: 1px solid #dee2e6;
+      padding: 8px 12px;
+      text-align: center;
+    }
+
+    .binary-table th {
+      background: #6f42c1;
+      color: white;
+      font-size: 14px;
+    }
+
+    .binary-table td {
+      font-size: 12px;
+    }
+
+    .current-value {
+      background: #e7f3ff;
+      border: 2px solid #007bff;
+      font-weight: bold;
+    }
+
+    .binary-example {
+      background: #f8f9fa;
+      border-left: 4px solid #6f42c1;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 4px;
+    }
+
+    .binary-bit {
+      display: inline-block;
+      padding: 5px 10px;
+      margin: 2px;
+      border: 1px solid #6f42c1;
+      border-radius: 4px;
+      font-family: monospace;
+      font-weight: bold;
+    }
+
+    .bit-active {
+      background: #6f42c1;
+      color: white;
+    }
+
+    .bit-inactive {
+      background: #f8f9fa;
+      color: #6c757d;
+    }
+
+    .info-header {
+      background: #28a745;
+      color: white;
+      padding: 10px;
+      margin: -20px -20px 15px -20px;
+      border-radius: 8px 8px 0 0;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .info-section {
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #e9ecef;
+    }
+
+    .info-section:last-of-type {
+      border-bottom: none;
+      margin-bottom: 10px;
+    }
+
+    .info-title {
+      font-weight: bold;
+      color: #28a745;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .info-item {
+      margin: 8px 0;
+      padding: 6px 10px;
+      background: #f8f9fa;
+      border-radius: 4px;
+      font-size: 12px;
+      border-left: 3px solid #28a745;
+    }
+
+    .info-item strong {
+      color: #495057;
     }
 
     @keyframes slideUp {
@@ -282,7 +480,11 @@
     @media print {
 
       .print-guide-btn,
-      .print-guide-panel {
+      .print-guide-panel,
+      .info-btn,
+      .info-panel,
+      .binary-btn,
+      .binary-panel {
         display: none !important;
       }
     }
@@ -290,8 +492,10 @@
 </head>
 
 <body class="A4 landscape">
-  <!-- Floating Button -->
+  <!-- Floating Buttons -->
   <button class="print-guide-btn" onclick="toggleGuide()">🖨️</button>
+  <button class="info-btn" onclick="toggleInfo()">ℹ️</button>
+  <button class="binary-btn" onclick="toggleBinary()">🔢</button>
 
   <!-- Guide Panel -->
   <div class="print-guide-panel" id="guidePanel">
@@ -325,6 +529,99 @@
 
     <button class="close-btn" onclick="closeGuide()">ปิดคำแนะนำ</button>
   </div>
+
+  <!-- Info Panel -->
+  <div class="info-panel" id="infoPanel">
+    <div class="info-header">ℹ️ รายละเอียดหน้า Print Tag</div>
+    
+    <!-- Font Information -->
+    <div class="info-section">
+      <div class="info-title">🔤 Font Information</div>
+      <div id="fontInfo">
+        <!-- Font info will be populated by JavaScript -->
+      </div>
+    </div>
+
+    <!-- Position Information -->
+    <div class="info-section">
+      <div class="info-title">📍 Position Information</div>
+      <div id="positionInfo">
+        <!-- Position info will be populated by JavaScript -->
+      </div>
+    </div>
+
+    <!-- Logo Information -->
+    <div class="info-section">
+      <div class="info-title">🏷️ Logo Information</div>
+      <div id="logoInfo">
+        <!-- Logo info will be populated by JavaScript -->
+      </div>
+    </div>
+
+    <button class="close-btn" onclick="closeInfo()">ปิดข้อมูล</button>
+  </div>
+
+  <!-- Binary Panel -->
+  <div class="binary-panel" id="binaryPanel">
+    <div class="binary-header">🔢 Binary Control Print (8421 System)</div>
+    
+    <!-- Current Value -->
+    <div class="info-section">
+      <div class="info-title">📊 Current Control Print Value</div>
+      <div id="currentBinary">
+        <!-- Current binary info will be populated by JavaScript -->
+      </div>
+    </div>
+
+    <!-- Binary Table -->
+    <div class="info-section">
+      <div class="info-title">🔢 Binary 8421 Table</div>
+      <table class="binary-table">
+        <thead>
+          <tr>
+            <th>Binary Position</th>
+            <th>Decimal Value</th>
+            <th>Function</th>
+            <th>Current Status</th>
+          </tr>
+        </thead>
+        <tbody id="binaryTableBody">
+          <!-- Table content will be populated by JavaScript -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Examples -->
+    <div class="info-section">
+      <div class="info-title">💡 Common Examples</div>
+      <div class="binary-example">
+        <strong>Control Print = 1:</strong><br>
+        <span class="binary-bit bit-inactive">0</span>
+        <span class="binary-bit bit-inactive">0</span>
+        <span class="binary-bit bit-inactive">0</span>
+        <span class="binary-bit bit-active">1</span>
+        = แสดงเฉพาะ Sirim Logo
+      </div>
+      <div class="binary-example">
+        <strong>Control Print = 2:</strong><br>
+        <span class="binary-bit bit-inactive">0</span>
+        <span class="binary-bit bit-inactive">0</span>
+        <span class="binary-bit bit-active">1</span>
+        <span class="binary-bit bit-inactive">0</span>
+        = แสดงเฉพาะ MFG+QR Logos
+      </div>
+      <div class="binary-example">
+        <strong>Control Print = 3:</strong><br>
+        <span class="binary-bit bit-inactive">0</span>
+        <span class="binary-bit bit-inactive">0</span>
+        <span class="binary-bit bit-active">1</span>
+        <span class="binary-bit bit-active">1</span>
+        = แสดงทั้งหมด (2+1)
+      </div>
+    </div>
+
+    <button class="close-btn" onclick="closeBinary()">ปิดคำอธิบาย</button>
+  </div>
   <main></main>
   <script>
     function generateBoxes(runningNumber, date, shift, leftOffset = 675, topOffset = -52) {
@@ -357,6 +654,10 @@
       const mfgDisplay = (control & 2) !== 0 ? "block" : "none"; // Checkbox 3
       const silimDisplay = (control & 1) !== 0 ? "block" : "none"; // Checkbox 4
 
+      // ใช้ Logo Positioning Logic เพื่อจัดตำแหน่งให้สมดุล
+      const logoPositions = getLogoPositions(data.controlprint);
+      console.log('📍 Logo positions:', logoPositions);
+
       return `
         <div class="sheet">
           <div class="header">
@@ -371,10 +672,9 @@
           ${adjustTextPosition(data.title1, 175, 240, 60)}
           ${adjustTextPosition(data.title2, 50, 320, 30, "block")} <!-- FT "none" and "block"-->
 
-          ${adjustMfgPosition(35, 430, 120, mfgDisplay)}
-          ${adjustQRCodePosition(180, 430, 110, mfgDisplay)}
-          ${adjustSilimPosition(320, 430, 150, silimDisplay)}
-          ${adjustSilimDetailPosition(data.sirim_title1, data.sirim_title2, data.sirim_title3, -13, 550, silimDisplay)}
+          ${logoPositions.mfgLeft !== null ? adjustMfgPosition(logoPositions.mfgLeft, 430, 120, mfgDisplay) : ''}
+          ${logoPositions.qrLeft !== null ? adjustQRCodePosition(logoPositions.qrLeft, 430, 110, mfgDisplay) : ''}
+          ${logoPositions.sirimLeft !== null ? adjustSilimPosition(logoPositions.sirimLeft, 430, 150, silimDisplay, data.sirim_title1, data.sirim_title2, data.sirim_title3) : ''}
           ${adjustFTPosition(820, 315, 50, ftDisplay)}
           ${adjustLTPosition(820, 495, 50, ltDisplay)}
         </div>
@@ -382,18 +682,89 @@
     }
 
     function adjustGradePosition(grade, rightOffset = 150, topOffset = 200) {
+      // Enhanced Font Size Scaling Logic with Grade Analysis System
+      const gradeResult = getFontSizeForGrade(grade);
+      const fontSize = gradeResult.fontSize;
+      
+      console.log(`📏 Grade "${grade}" → Category: ${gradeResult.category} → Font Size: ${fontSize}px ${gradeResult.isManualOverride ? '(Manual Override)' : '(Default)'}`);
+      
       return `
         <div style="
           position: absolute; 
           right: ${rightOffset}px; 
           top: ${topOffset}px; 
-          font-size: 60px;
+          font-size: ${fontSize}px;
           color: black; 
           margin: 0; 
           text-align: right; 
           white-space: nowrap;
         ">${grade}</div>
       `;
+    }
+
+    // Grade Analysis System Functions (ฝังไว้ใน HTML สำหรับการใช้งาน)
+    function getFontSizeForGrade(grade) {
+      // Manual Font Size Override สำหรับ Grade แต่ละกลุ่ม
+      const gradeCategories = {
+        // กลุ่มที่ 1: Grade สั้น (≤ 12 ตัวอักษร)
+        short: {
+          name: 'Short Grades',
+          defaultFontSize: 60,
+          manualFontSize: null, // คุณสามารถ manual override ได้ที่นี่
+          condition: (g) => g.length <= 12 && !g.includes('SUB') && !g.includes('OFF GRADE')
+        },
+        
+        // กลุ่มที่ 2: Grade ปานกลาง (13-15 ตัวอักษร)  
+        medium: {
+          name: 'Medium Grades',
+          defaultFontSize: 50,
+          manualFontSize: null, // คุณสามารถ manual override ได้ที่นี่
+          condition: (g) => g.length >= 13 && g.length <= 15 && !g.includes('SUB') && !g.includes('OFF GRADE')
+        },
+        
+        // กลุ่มที่ 3: Grade ยาว (≥ 16 ตัวอักษร)
+        long: {
+          name: 'Long Grades', 
+          defaultFontSize: 42,
+          manualFontSize: null, // คุณสามารถ manual override ได้ที่นี่
+          condition: (g) => g.length >= 16 && !g.includes('SUB') && !g.includes('OFF GRADE')
+        },
+        
+        // กลุ่มพิเศษ: SUB Grades
+        sub: {
+          name: 'SUB Grades',
+          defaultFontSize: 45,
+          manualFontSize: null, // คุณสามารถ manual override ได้ที่นี่
+          condition: (g) => g.includes('SUB')
+        },
+        
+        // กลุ่มพิเศษ: OFF GRADE
+        offGrade: {
+          name: 'OFF Grade',
+          defaultFontSize: 38,
+          manualFontSize: null, // คุณสามารถ manual override ได้ที่นี่
+          condition: (g) => g.includes('OFF GRADE')
+        }
+      };
+
+      // ค้นหากลุ่มที่ Grade นี้เข้าข่าย
+      for (const [categoryKey, category] of Object.entries(gradeCategories)) {
+        if (category.condition(grade)) {
+          const fontSize = category.manualFontSize || category.defaultFontSize;
+          return {
+            category: category.name,
+            fontSize: fontSize,
+            isManualOverride: category.manualFontSize !== null
+          };
+        }
+      }
+      
+      // ถ้าไม่เจอใช้ default
+      return {
+        category: 'Unknown',
+        fontSize: 50,
+        isManualOverride: false
+      };
     }
 
     function adjustLotPosition(lot, leftOffset = 150, topOffset = 250) {
@@ -427,6 +798,7 @@
     }
 
     function adjustTextPosition(text, leftOffset = 150, topOffset = 200, fontSize = 30, display = "block") {
+      // ไม่มี Font Size Scaling Logic ที่นี่ - ใช้ขนาดตามที่ส่งมา
       return `
         <div style="
           position: absolute; 
@@ -462,36 +834,67 @@
   `;
     }
 
-    function adjustSilimPosition(leftOffset = 320, topOffset = 430, width = 80, display = "block") {
+    function adjustSilimPosition(leftOffset = 320, topOffset = 430, width = 80, display = "block", sirimTitle1 = "", sirimTitle2 = "", sirimTitle3 = "") {
       if (display === "none") {
         return ""; // ไม่แสดงอะไรถ้า display เป็น none
       }
+      
+      // รวม Sirim logo + detail เป็น object เดียวกัน
       return `
     <div style="position: absolute; top: ${topOffset}px; left: ${leftOffset}px; display: ${display};">
+      <!-- Sirim Logo -->
       <img src="images/sirim_logo-removebg-preview.svg" class="logo-adjustable" style="width: ${width}px !important;" />
+      
+      <!-- Sirim Detail (ใต้ logo ใกล้ๆ) -->
+      <div style="
+        position: relative; 
+        top: 15px; 
+        left: -40px;
+        text-align: center;
+        width: 200px;
+        line-height: 1.1;
+      ">
+        <p style="margin: 1px 0; font-size: 11px; line-height: 1.1; white-space: nowrap;">${sirimTitle1}</p>
+        <p style="margin: 1px 0; font-size: 11px; line-height: 1.1; white-space: nowrap;">${sirimTitle2}</p>
+        <p style="margin: 1px 0; font-size: 11px; line-height: 1.1; white-space: nowrap;">${sirimTitle3}</p>
+      </div>
     </div>
   `;
     }
 
-    function adjustSilimDetailPosition(sirimTitle1, sirimTitle2, sirimTitle3, leftOffset = 50, topOffset = 542, display = "block") {
-      if (display === "none") {
-        return ""; // ไม่แสดงอะไรถ้า display เป็น none
+    // Logo Positioning Logic - จัดตำแหน่งให้สมดุลตาม controlprint
+    function getLogoPositions(controlprint) {
+      const control = parseInt(controlprint, 10);
+      
+      console.log(`🎯 Logo Positioning for controlprint: ${control}`);
+      
+      // กรณีที่ 1: แสดงเฉพาะ Sirim (controlprint = 1) - วางกึ่งกลาง
+      if (control === 1) {
+        return {
+          mfgLeft: null,           // ไม่แสดง TIS logo
+          qrLeft: null,            // ไม่แสดง QR logo
+          sirimLeft: 180,          // ขยับ Sirim มาทางซ้ายให้อยู่กึ่งกลาง
+        };
       }
-      return `
-    <div style="
-      position: absolute; 
-      top: ${topOffset}px; 
-      left: ${leftOffset}%; 
-      text-align: center;
-      width: 100%;
-      display: ${display};
-    ">
-      <p style="margin: 2px 0; font-size: 14px;">${sirimTitle1}</p>
-      <p style="margin: 2px 0; font-size: 14px;">${sirimTitle2}</p>
-      <p style="margin: 2px 0; font-size: 14px;">${sirimTitle3}</p>
-    </div>
-  `;
+      
+      // กรณีที่ 2: แสดงเฉพาะ MFG+QR (controlprint = 2) - วางกึ่งกลาง
+      if (control === 2) {
+        return {
+          mfgLeft: 160,    // ย้าย MFG มาตรงกลาง
+          qrLeft: 280,     // ย้าย QR มาถัดจาก MFG
+          sirimLeft: null, // ไม่แสดง Sirim
+        };
+      }
+      
+      // กรณีที่ 3: แสดงทั้งหมด (controlprint = 3) - กระจายแบบ balanced
+      return {
+        mfgLeft: 50,     // ซ้าย - ห่างจากขอบ
+        qrLeft: 200,     // กลาง - spacing เท่ากัน
+        sirimLeft: 350,  // ขวา - ขยับมาทางซ้ายเพื่อไม่ให้ชิดขอบ
+      };
     }
+
+    // adjustSilimDetailPosition function ถูกรวมเข้าไปใน adjustSilimPosition แล้ว
 
     function adjustFTPosition(rightOffset = 180, topOffset = 340, fontSize = 50, display = "none") {
       return `
@@ -599,6 +1002,8 @@
     });
 
     let guideVisible = false;
+    let infoVisible = false;
+    let binaryVisible = false;
 
     function toggleGuide() {
       const panel = document.getElementById('guidePanel');
@@ -606,6 +1011,10 @@
 
       if (guideVisible) {
         panel.classList.add('show');
+        // ปิด info panel ถ้าเปิดอยู่
+        if (infoVisible) {
+          closeInfo();
+        }
       } else {
         panel.classList.remove('show');
       }
@@ -616,20 +1025,250 @@
       guideVisible = false;
     }
 
-    // ปิด guide เมื่อคลิกนอกพื้นที่
-    document.addEventListener('click', function (event) {
-      const panel = document.getElementById('guidePanel');
-      const btn = document.querySelector('.print-guide-btn');
+    function toggleInfo() {
+      const panel = document.getElementById('infoPanel');
+      infoVisible = !infoVisible;
 
-      if (!panel.contains(event.target) && !btn.contains(event.target)) {
+      if (infoVisible) {
+        // ปิด panels อื่นถ้าเปิดอยู่
+        if (guideVisible) {
+          closeGuide();
+        }
+        if (binaryVisible) {
+          closeBinary();
+        }
+        
+        // อัพเดทข้อมูลก่อนแสดง
+        updateInfoPanel();
+        panel.classList.add('show');
+      } else {
+        panel.classList.remove('show');
+      }
+    }
+
+    function closeInfo() {
+      document.getElementById('infoPanel').classList.remove('show');
+      infoVisible = false;
+    }
+
+    function toggleBinary() {
+      const panel = document.getElementById('binaryPanel');
+      binaryVisible = !binaryVisible;
+
+      if (binaryVisible) {
+        // ปิด panels อื่นถ้าเปิดอยู่
+        if (guideVisible) {
+          closeGuide();
+        }
+        if (infoVisible) {
+          closeInfo();
+        }
+        
+        // อัพเดทข้อมูล Binary ก่อนแสดง
+        updateBinaryPanel();
+        panel.classList.add('show');
+      } else {
+        panel.classList.remove('show');
+      }
+    }
+
+    function closeBinary() {
+      document.getElementById('binaryPanel').classList.remove('show');
+      binaryVisible = false;
+    }
+
+    function updateInfoPanel() {
+      const reportData = loadDataFromSessionStorage();
+      
+      // Font Information
+      const fontInfo = document.getElementById('fontInfo');
+      const gradeResult = getFontSizeForGrade(reportData.grade);
+      
+      fontInfo.innerHTML = `
+        <div class="info-item">
+          <strong>Grade:</strong> ${reportData.grade}<br>
+          Font: Arial, Font Size: ${gradeResult.fontSize}px (${gradeResult.category})<br>
+          ${gradeResult.isManualOverride ? '🟢 Manual Override' : '🔵 Default Setting'}
+        </div>
+        <div class="info-item">
+          <strong>Lot Number:</strong> ${reportData.lot}<br>
+          Font: Arial, Font Size: 50px
+        </div>
+        <div class="info-item">
+          <strong>Net Weight:</strong> ${reportData.netweight}<br>
+          Font: Arial, Font Size: 50px
+        </div>
+        <div class="info-item">
+          <strong>Title1:</strong> ${reportData.title1}<br>
+          Font: Arial, Font Size: 60px
+        </div>
+        <div class="info-item">
+          <strong>Title2:</strong> ${reportData.title2}<br>
+          Font: Arial, Font Size: 30px
+        </div>
+        <div class="info-item">
+          <strong>Sirim Details:</strong><br>
+          Font: Arial, Font Size: 11px (3 lines)
+        </div>
+        <div class="info-item">
+          <strong>Running Numbers (Bag Numbers):</strong><br>
+          Font: Arial, Font Size: 30px<br>
+          Box Size: 35px × 35px with 2px black border<br>
+          Separator: Font Size: 40px (dash symbols)<br>
+          Current Pattern: ${String(1).padStart(3, "0")}-${String(reportData.idate).padStart(2, "0")}-${reportData.shift}
+        </div>
+      `;
+
+      // Position Information
+      const positionInfo = document.getElementById('positionInfo');
+      positionInfo.innerHTML = `
+        <div class="info-item">
+          <strong>Grade Position:</strong><br>
+          right: 30px, top: -35px
+        </div>
+        <div class="info-item">
+          <strong>Lot Position:</strong><br>
+          left: 780px, top: 220px
+        </div>
+        <div class="info-item">
+          <strong>Net Weight Position:</strong><br>
+          left: 900px, top: 330px
+        </div>
+        <div class="info-item">
+          <strong>Title1 Position:</strong><br>
+          left: 175px, top: 240px
+        </div>
+        <div class="info-item">
+          <strong>Title2 Position:</strong><br>
+          left: 50px, top: 320px
+        </div>
+        <div class="info-item">
+          <strong>Running Numbers (Bag Numbers):</strong><br>
+          Base Position: left: 100px, top: 500px<br>
+          Individual boxes: left: 675px, top: -52px (relative)<br>
+          Format: 001-11-E (3-digit page + 2-digit date + shift)
+        </div>
+      `;
+
+      // Logo Information
+      const logoInfo = document.getElementById('logoInfo');
+      const logoPositions = getLogoPositions(reportData.controlprint);
+      
+      logoInfo.innerHTML = `
+        <div class="info-item">
+          <strong>Control Print:</strong> ${reportData.controlprint}<br>
+          ${logoPositions.mfgLeft !== null ? '🟢 TIS Logo: Visible' : '🔴 TIS Logo: Hidden'}<br>
+          ${logoPositions.qrLeft !== null ? '🟢 QR CODE Logo: Visible' : '🔴 QR CODE Logo: Hidden'}<br>
+          ${logoPositions.sirimLeft !== null ? '🟢 Sirim Logo: Visible' : '🔴 Sirim Logo: Hidden'}
+        </div>
+        ${logoPositions.mfgLeft !== null ? `
+          <div class="info-item">
+            <strong>TIS Logo:</strong><br>
+            Position: left: ${logoPositions.mfgLeft}px, top: 430px + 120px<br>
+            Size: 120px width
+          </div>
+        ` : ''}
+        ${logoPositions.qrLeft !== null ? `
+          <div class="info-item">
+            <strong>QR CODE Logo:</strong><br>
+            Position: left: ${logoPositions.qrLeft}px, top: 430px + 110px<br>
+            Size: 100px width
+          </div>
+        ` : ''}
+        ${logoPositions.sirimLeft !== null ? `
+          <div class="info-item">
+            <strong>Sirim Logo:</strong><br>
+            Position: left: ${logoPositions.sirimLeft}px, top: 430px + 150px<br>
+            Size: 80px width + Detail text
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function updateBinaryPanel() {
+      const reportData = loadDataFromSessionStorage();
+      const controlPrint = parseInt(reportData.controlprint, 10);
+      
+      // Current Binary Value
+      const currentBinary = document.getElementById('currentBinary');
+      const binaryString = controlPrint.toString(2).padStart(4, '0');
+      
+      currentBinary.innerHTML = `
+        <div class="binary-example">
+          <strong>Control Print Value: ${controlPrint}</strong><br>
+          <strong>Binary: ${binaryString}</strong><br>
+          <div style="margin-top: 10px;">
+            ${binaryString.split('').map((bit, index) => 
+              `<span class="binary-bit ${bit === '1' ? 'bit-active' : 'bit-inactive'}">${bit}</span>`
+            ).join('')}
+          </div>
+          <small style="color: #6c757d; margin-top: 10px; display: block;">
+            Position: Bit3 Bit2 Bit1 Bit0 (8-4-2-1)
+          </small>
+        </div>
+      `;
+
+      // Binary Table
+      const binaryTableBody = document.getElementById('binaryTableBody');
+      const binaryFunctions = [
+        { bit: 0, value: 1, func: 'Sirim Logo', desc: 'แสดง/ซ่อน Sirim Logo และข้อมูล' },
+        { bit: 1, value: 2, func: 'MFG+QR Logos', desc: 'แสดง/ซ่อน TIS และ QR CODE Logos' },
+        { bit: 2, value: 4, func: 'L/T Display', desc: 'แสดง (L/T) ในหน้าสุดท้าย' },
+        { bit: 3, value: 8, func: 'F/T Display', desc: 'แสดง (F/T) ในหน้าแรก' }
+      ];
+
+      binaryTableBody.innerHTML = binaryFunctions.map(item => {
+        const isActive = (controlPrint & item.value) !== 0;
+        const rowClass = isActive ? 'current-value' : '';
+        
+        return `
+          <tr class="${rowClass}">
+            <td>Bit ${item.bit}</td>
+            <td>${item.value}</td>
+            <td>${item.func}</td>
+            <td>${isActive ? '🟢 Active' : '🔴 Inactive'}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // ปิด panels เมื่อคลิกนอกพื้นที่
+    document.addEventListener('click', function (event) {
+      const guidePanel = document.getElementById('guidePanel');
+      const infoPanel = document.getElementById('infoPanel');
+      const binaryPanel = document.getElementById('binaryPanel');
+      const printBtn = document.querySelector('.print-guide-btn');
+      const infoBtn = document.querySelector('.info-btn');
+      const binaryBtn = document.querySelector('.binary-btn');
+
+      // ปิด guide panel
+      if (guideVisible && !guidePanel.contains(event.target) && !printBtn.contains(event.target)) {
         closeGuide();
+      }
+
+      // ปิด info panel
+      if (infoVisible && !infoPanel.contains(event.target) && !infoBtn.contains(event.target)) {
+        closeInfo();
+      }
+
+      // ปิด binary panel
+      if (binaryVisible && !binaryPanel.contains(event.target) && !binaryBtn.contains(event.target)) {
+        closeBinary();
       }
     });
 
-    // ปิด guide เมื่อกด ESC
+    // ปิด panels เมื่อกด ESC
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape') {
-        closeGuide();
+        if (guideVisible) {
+          closeGuide();
+        }
+        if (infoVisible) {
+          closeInfo();
+        }
+        if (binaryVisible) {
+          closeBinary();
+        }
       }
     });
 
